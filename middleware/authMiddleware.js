@@ -24,10 +24,15 @@ const protect = async (req, res, next) => {
 
   try {
     // Verify token using the secret stored in .env
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET || 'amazon_clone_super_secret_jwt_key_2026_xyz'
-    );
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      return res.status(500).json({
+        success: false,
+        message: 'Server configuration error: JWT_SECRET missing'
+      });
+    }
+
+    const decoded = jwt.verify(token, secret);
 
     // Fetch user from MongoDB (exclude password from the user object)
     const user = await User.findById(decoded.id).select('-password');

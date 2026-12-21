@@ -96,12 +96,26 @@ const createProduct = async (req, res) => {
       });
     }
 
+    // Validate and sanitize image URL/path (reject dangerous schemes like javascript:, data:, vbscript:)
+    let safeImage = 'images/products/placeholder.svg';
+    if (image && typeof image === 'string' && image.trim() !== '') {
+      const trimmedImg = image.trim();
+      const lower = trimmedImg.toLowerCase();
+      if (lower.startsWith('javascript:') || lower.startsWith('vbscript:') || lower.startsWith('data:')) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid image URL scheme. Dangerous schemes like javascript: or data: are not permitted.'
+        });
+      }
+      safeImage = trimmedImg;
+    }
+
     // Create and save new product document in MongoDB
     const product = await Product.create({
       title: title.trim(),
       description: description.trim(),
       price: Number(price),
-      image: image ? image.trim() : 'box1_image.jpg',
+      image: safeImage,
       category: category.trim(),
       stock: stock !== undefined ? Number(stock) : 0,
       rating: rating !== undefined ? Number(rating) : 0
@@ -134,6 +148,17 @@ const updateProduct = async (req, res) => {
         success: false,
         message: 'Invalid product ID format'
       });
+    }
+
+    // Sanitize image if provided in update payload
+    if (req.body.image && typeof req.body.image === 'string') {
+      const lower = req.body.image.trim().toLowerCase();
+      if (lower.startsWith('javascript:') || lower.startsWith('vbscript:') || lower.startsWith('data:')) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid image URL scheme. Dangerous schemes like javascript: or data: are not permitted.'
+        });
+      }
     }
 
     const product = await Product.findByIdAndUpdate(id, req.body, {
@@ -184,6 +209,18 @@ const deleteProduct = async (req, res) => {
         success: false,
         message: 'Product not found'
       });
+    }
+
+    // Clean up referencing cart items from customer shopping carts
+    try {
+      const Cart = require('../models/Cart');
+      const targetObjId = new mongoose.Types.ObjectId(id);
+      await Cart.updateMany(
+        { 'items.productId': targetObjId },
+        { $pull: { items: { productId: targetObjId } } }
+      );
+    } catch (cartCleanupErr) {
+      console.warn('Cart cleanup after product delete warning:', cartCleanupErr.message);
     }
 
     res.status(200).json({

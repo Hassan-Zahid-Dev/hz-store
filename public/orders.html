@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View and manage your HZ Store orders and track delivery status.">
+    <title>Your Orders — HZ Store</title>
+    <link rel="icon" type="image/svg+xml" href="/images/brand/hz-favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <style>
+        .orders-page-container {
+            max-width: 1000px;
+            margin: 26px auto;
+            padding: 0 18px;
+        }
+        .orders-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e5e5;
+            padding-bottom: 12px;
+        }
+        .orders-header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #171717;
+        }
+        .order-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .order-card-header {
+            background-color: #f5f5f5;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 0.85rem;
+            color: #666666;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .order-meta-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .order-meta-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .order-meta-val {
+            font-weight: 700;
+            color: #171717;
+        }
+        .order-status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+        }
+        .status-Pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-Processing {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .status-Shipped {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-Delivered {
+            background-color: #e6f4ea;
+            color: #0d7a4f;
+        }
+        .status-Cancelled {
+            background-color: #fce8e6;
+            color: #c5221f;
+        }
+        .order-card-body {
+            padding: 20px;
+        }
+        .order-item-row {
+            display: flex;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: center;
+        }
+        .order-item-row:last-child {
+            border-bottom: none;
+        }
+        .order-item-thumb {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+            border-radius: 6px;
+            background-color: #fafafa;
+            border: 1px solid #e5e5e5;
+            padding: 4px;
+        }
+        .order-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px 20px;
+            background-color: #fafafa;
+            border-top: 1px solid #e5e5e5;
+        }
+        .cancel-btn {
+            background: #ffffff;
+            border: 1px solid #c5221f;
+            color: #c5221f;
+            border-radius: 6px;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .cancel-btn:hover {
+            background: #c5221f;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo border" onclick="window.location.href='/'" title="HZ Store Home">
+                <div class="logo"></div>
+            </div>
+
+            <div class="nav-address border">
+                <p class="add-first">Deliver to</p>
+                <div class="add-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p class="add-second">Pakistan</p>
+                </div>
+            </div>
+
+            <div class="nav-search">
+                <select class="search-select" aria-label="Category">
+                    <option>All</option>
+                </select>
+                <input placeholder="Search HZ Store products..." class="search-input" id="orders-search">
+                <div class="search-icon" onclick="window.location.href='/'">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="nav-signin border">
+                <p><span>Hello, Sign in</span></p>
+                <p class="nav-second">Account &amp; Sign In</p>
+            </div>
+
+            <div class="nav-return border" onclick="window.location.href='/orders.html'">
+                <p><span>Track &amp; Manage</span></p>
+                <p class="nav-second">My Orders</p>
+            </div>
+
+            <div class="nav-cart border">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart <span id="cart-count" class="cart-badge">0</span>
+            </div>
+        </div>
+
+        <nav class="panel">
+            <div class="panel-inner">
+                <div class="panel-all" onclick="window.location.href='/'">
+                    <i class="fa-solid fa-bars"></i>
+                    All Products
+                </div>
+                <div class="panel-ops">
+                    <p onclick="window.location.href='/'">Home</p>
+                    <p onclick="window.location.href='/orders.html'" style="color: #ff9900; font-weight: 700;">Your Orders</p>
+                    <p onclick="window.location.href='/cart.html'">Shopping Cart</p>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="orders-page-container">
+        <div class="orders-header">
+            <h1>Your Orders</h1>
+        </div>
+
+        <div id="orders-list-container">
+            <div class="loading-box">
+                <div class="loading-spinner"></div>
+                <p>Fetching your order history...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="foot-panel1" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            Back to Top
+        </div>
+        <div class="foot-panel3">
+            <div class="logo"></div>
+        </div>
+        <div class="foot-panel4">
+            <div class="pages">
+                <a>Terms of Use</a>
+                <a>Privacy Notice</a>
+                <a>Shipping Policy</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 HZ Store by Hassan Zahid. Independent Portfolio Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

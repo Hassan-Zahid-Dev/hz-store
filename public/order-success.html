@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for shopping at HZ Store. Your order has been placed.">
+    <title>Order Confirmed — HZ Store</title>
+    <link rel="icon" type="image/svg+xml" href="/images/brand/hz-favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <style>
+        .confirmation-page-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .confirmation-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .confirmation-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .confirmation-icon {
+            color: #0d7a4f;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        .confirmation-headline h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0d7a4f;
+            margin: 0 0 6px 0;
+        }
+        .confirmation-headline p {
+            font-size: 0.95rem;
+            color: #222222;
+            margin: 0;
+        }
+        .order-id-badge {
+            font-weight: 700;
+            color: #171717;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .detail-block h3 {
+            font-size: 0.85rem;
+            color: #666666;
+            text-transform: uppercase;
+            margin: 0 0 8px 0;
+            letter-spacing: 0.5px;
+        }
+        .detail-block p {
+            margin: 0 0 4px 0;
+            font-size: 0.95rem;
+            color: #222222;
+            line-height: 1.4;
+        }
+        .detail-block .total-highlight {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #171717;
+        }
+        .items-preview-section {
+            margin-bottom: 25px;
+        }
+        .items-preview-section h2 {
+            font-size: 1.15rem;
+            color: #171717;
+            margin: 0 0 15px 0;
+            border-bottom: 1px solid #e5e5e5;
+            padding-bottom: 8px;
+        }
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .item-thumb {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: 1px solid #e5e5e5;
+            background: #fafafa;
+            padding: 4px;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #171717;
+        }
+        .item-meta {
+            font-size: 0.85rem;
+            color: #666666;
+            margin-top: 2px;
+        }
+        .item-price {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #171717;
+        }
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .btn-view-orders {
+            background: #ff9900;
+            border: 1px solid #e68a00;
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #171717;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-view-orders:hover {
+            background: #e68a00;
+        }
+        .btn-continue-shopping {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #171717;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-continue-shopping:hover {
+            background: #f5f5f5;
+            border-color: #171717;
+        }
+        .checkout-header-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .checkout-header-bar .nav-logo {
+            width: 165px;
+            height: 42px;
+        }
+        .checkout-header-bar .logo {
+            background-image: url("images/brand/hz-logo-dark.svg");
+        }
+        .checkout-header-bar h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #171717;
+            margin: 0;
+        }
+        @media (max-width: 600px) {
+            .checkout-header-bar {
+                padding: 12px 14px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .checkout-header-bar .nav-logo,
+            .checkout-header-bar .logo {
+                width: 125px;
+                height: 36px;
+            }
+            .checkout-header-bar h1 {
+                font-size: 1.1rem;
+            }
+            .confirmation-page-container {
+                margin: 18px auto;
+                padding: 0 12px;
+            }
+            .confirmation-card {
+                padding: 18px 14px;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Minimal Header -->
+    <header class="checkout-header-bar">
+        <div class="nav-logo" onclick="window.location.href='/'" title="HZ Store Home">
+            <div class="logo"></div>
+        </div>
+        <h1>Order Confirmation</h1>
+        <div style="font-size: 0.9rem; color: #666666; font-weight: 600;">
+            <i class="fa-solid fa-check-circle" style="color: #0d7a4f;"></i> Verified Checkout
+        </div>
+    </header>
+
+    <main class="confirmation-page-container">
+        <div id="loading-state" class="confirmation-card" style="text-align: center; padding: 40px;">
+            <div class="loading-spinner" style="margin: 0 auto 15px auto;"></div>
+            <p style="color: #666666; font-size: 1.05rem;">Retrieving your order details...</p>
+        </div>
+
+        <div id="confirmation-content" class="confirmation-card" style="display: none;">
+            <div class="confirmation-banner">
+                <i class="fa-solid fa-circle-check confirmation-icon"></i>
+                <div class="confirmation-headline">
+                    <h1>Order placed, thank you for shopping at HZ Store!</h1>
+                    <p>Your order has been recorded cleanly. Order <span id="conf-order-id" class="order-id-badge"></span></p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-block">
+                    <h3>Shipping Address</h3>
+                    <p id="conf-recipient" style="font-weight: 600;"></p>
+                    <p id="conf-address"></p>
+                    <p id="conf-city-postal"></p>
+                    <p id="conf-phone"></p>
+                </div>
+
+                <div class="detail-block">
+                    <h3>Payment Method</h3>
+                    <p id="conf-payment-method" style="font-weight: 600;"></p>
+                    <p style="font-size: 0.85rem; color: #666666; margin-top: 4px;">Pay with cash when package is delivered.</p>
+                </div>
+
+                <div class="detail-block">
+                    <h3>Order Summary</h3>
+                    <p>Items Subtotal: <span id="conf-subtotal"></span></p>
+                    <p>Shipping &amp; Handling: <span id="conf-shipping"></span></p>
+                    <p class="total-highlight">Order Total: <span id="conf-total"></span></p>
+                </div>
+            </div>
+
+            <div class="items-preview-section">
+                <h2>Items in this order</h2>
+                <div id="conf-items-list"></div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/orders.html" class="btn-view-orders">View My Orders</a>
+                <a href="/" class="btn-continue-shopping">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/order-success.js"></script>
+</body>
+</html>

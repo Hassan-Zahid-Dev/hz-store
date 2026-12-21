@@ -1,0 +1,263 @@
+/* ==========================================================================
+   HZ STORE — ADMIN PANEL STYLES
+   ========================================================================== */
+
+.admin-header {
+  background-color: #171717;
+  color: #ffffff;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 3px solid #ff9900;
+}
+
+.admin-title-badge {
+  background-color: #ff9900;
+  color: #171717;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-container {
+  max-width: 1360px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* Status & Inventory Indicators */
+.stock-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.stock-instock {
+  background-color: #e6f4ea;
+  color: #0d7a4f;
+}
+.stock-low {
+  background-color: #fef7e0;
+  color: #b06000;
+  border: 1px solid #f9ab00;
+}
+.stock-out {
+  background-color: #fce8e6;
+  color: #c5221f;
+  border: 1px solid #ea4335;
+}
+
+/* Metrics Cards */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.metric-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-top: 3px solid #171717;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-card:first-child {
+  border-top-color: #ff9900;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.metric-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #171717;
+}
+
+/* Tabs */
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid #e5e5e5;
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #666666;
+  cursor: pointer;
+  margin-bottom: -2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: #171717;
+}
+
+.tab-btn.active {
+  color: #171717;
+  border-bottom-color: #ff9900;
+}
+
+.tab-btn.active i {
+  color: #ff9900;
+}
+
+/* Admin Tables */
+.admin-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.admin-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  background-color: #f5f5f5;
+  color: #171717;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 700;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.admin-table tr:hover {
+  background-color: #fafafa;
+}
+
+/* Status dropdown selector */
+.status-select {
+  padding: 6px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.action-btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  color: #222222;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.action-btn-sm:hover {
+  background: #f5f5f5;
+  border-color: #171717;
+}
+
+.action-btn-danger {
+  color: #c5221f;
+  border-color: #c5221f;
+}
+
+.action-btn-danger:hover {
+  background: #c5221f;
+  color: #ffffff;
+}
+
+/* Responsive Admin Dashboard */
+@media (max-width: 768px) {
+  .admin-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .admin-header > div {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+
+  .admin-container {
+    padding: 0 14px;
+    margin: 18px auto;
+  }
+
+  .admin-tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-header {
+    padding: 10px 12px;
+  }
+
+  .admin-container {
+    padding: 0 10px;
+    margin: 14px auto;
+  }
+
+  .admin-card {
+    padding: 14px 12px;
+  }
+
+  .tab-btn {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  #order-search-input,
+  #product-search-input {
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

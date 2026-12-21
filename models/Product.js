@@ -20,7 +20,7 @@ const productSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: 'box1_image.jpg'
+      default: 'images/products/placeholder.svg'
     },
     category: {
       type: String,

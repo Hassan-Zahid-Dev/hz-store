@@ -8,22 +8,22 @@ const {
   updateProduct,
   deleteProduct
 } = require('../controllers/productController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
 
 // Route: /api/products
-// GET: Fetch all products (supports ?category= and ?search=)
-// POST: Add a new product
+// GET: Fetch all products (Public)
+// POST: Add a new product (Admin Only)
 router.route('/')
   .get(getProducts)
-  .post(createProduct);
+  .post(protect, adminOnly, createProduct);
 
 // Route: /api/products/:id
-// GET: Fetch single product by ID
-// PUT: Update product by ID
-// DELETE: Delete product by ID
+// GET: Fetch single product by ID (Public)
+// PUT: Update product by ID (Admin Only)
+// DELETE: Delete product by ID (Admin Only)
 router.route('/:id')
   .get(getProductById)
-  .put(updateProduct)
-  .delete(deleteProduct);
+  .put(protect, adminOnly, updateProduct)
+  .delete(protect, adminOnly, deleteProduct);
 
 module.exports = router;
-

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your HZ Store order safely with Cash on Delivery.">
+    <title>Secure Checkout — HZ Store</title>
+    <link rel="icon" type="image/svg+xml" href="/images/brand/hz-favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <style>
+        .checkout-header-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .checkout-header-bar .nav-logo {
+            width: 165px;
+            height: 42px;
+        }
+        .checkout-header-bar .logo {
+            background-image: url("images/brand/hz-logo-dark.svg");
+        }
+        .checkout-lock {
+            font-size: 1rem;
+            color: #666666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkout-lock i {
+            color: #ff9900;
+        }
+        .checkout-main-grid {
+            display: flex;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 26px auto;
+            padding: 0 18px;
+            align-items: flex-start;
+        }
+        .checkout-steps {
+            flex: 2.5;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .checkout-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .checkout-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #e5e5e5;
+            padding-bottom: 10px;
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #171717;
+            color: #ff9900;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+        .checkout-card h2 {
+            font-size: 1.15rem;
+            margin: 0;
+            color: #171717;
+        }
+        .address-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .address-form-grid .full-width {
+            grid-column: span 2;
+        }
+        .payment-option-card {
+            border: 2px solid #ff9900;
+            background-color: #fffaf0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .order-summary-sidebar {
+            flex: 1.2;
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #222222;
+        }
+        .summary-total {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #171717;
+            border-top: 1px solid #e5e5e5;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .preview-badge {
+            font-size: 0.76rem;
+            color: #666666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        @media (max-width: 900px) {
+            .checkout-main-grid {
+                flex-direction: column;
+            }
+            .order-summary-sidebar {
+                width: 100%;
+                box-sizing: border-box;
+                position: static;
+            }
+        }
+        @media (max-width: 600px) {
+            .address-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .address-form-grid .full-width {
+                grid-column: span 1;
+            }
+            .checkout-header-bar {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .checkout-header-bar h1 {
+                font-size: 1.2rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Minimal Checkout Header -->
+    <header class="checkout-header-bar">
+        <div class="nav-logo" onclick="window.location.href='/'" title="HZ Store Home">
+            <div class="logo"></div>
+        </div>
+        <h1 style="font-size: 1.45rem; font-weight: 700; color: #171717;">Checkout (<span id="header-items-count">0 items</span>)</h1>
+        <div class="checkout-lock">
+            <i class="fa-solid fa-lock"></i>
+            <span style="font-size: 0.88rem; font-weight: 600;">Secure Checkout</span>
+        </div>
+    </header>
+
+    <main class="checkout-main-grid">
+        <!-- Left: Steps -->
+        <div class="checkout-steps">
+            <!-- Step 1: Shipping Address -->
+            <div class="checkout-card">
+                <div class="checkout-card-header">
+                    <span class="step-num">1</span>
+                    <h2>Enter a shipping address</h2>
+                </div>
+
+                <form id="shipping-form" class="address-form-grid">
+                    <div class="form-group full-width">
+                        <label for="fullName">Full name (First and Last name) *</label>
+                        <input type="text" id="fullName" required placeholder="e.g. Hassan Zahid" autocomplete="name">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Street address *</label>
+                        <input type="text" id="address" required placeholder="Street address, apartment, suite, etc." autocomplete="street-address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" required placeholder="e.g. Islamabad, Lahore, Karachi" autocomplete="address-level2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postalCode">Postal Code</label>
+                        <input type="text" id="postalCode" placeholder="e.g. 44000" autocomplete="postal-code">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="phone">Phone number *</label>
+                        <input type="tel" id="phone" required placeholder="e.g. +92 300 1234567" autocomplete="tel">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Payment Method -->
+            <div class="checkout-card">
+                <div class="checkout-card-header">
+                    <span class="step-num">2</span>
+                    <h2>Payment method</h2>
+                </div>
+                <div class="payment-option-card">
+                    <input type="radio" id="cod" name="paymentMethod" value="Cash on Delivery" checked>
+                    <label for="cod" style="cursor: pointer;">
+                        <strong>Cash on Delivery (Simulated)</strong>
+                        <p style="font-size: 0.85rem; color: #666666; margin-top: 4px;">Pay with cash when your package is delivered to your doorstep. No card or banking data required.</p>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Step 3: Review Items -->
+            <div class="checkout-card">
+                <div class="checkout-card-header">
+                    <span class="step-num">3</span>
+                    <h2>Review items and delivery</h2>
+                </div>
+                <div id="checkout-items-list">
+                    <div class="loading-box">
+                        <div class="loading-spinner"></div>
+                        <p>Loading your order items...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Summary Sidebar -->
+        <aside class="order-summary-sidebar">
+            <button type="submit" form="shipping-form" class="checkout-btn" id="place-order-btn">Place your order</button>
+            <p style="font-size: 0.75rem; color: #666666; text-align: center; margin-bottom: 14px;">
+                By placing your order, you agree to HZ Store's <a href="#" style="color: #e68a00;">Privacy Notice</a> and <a href="#" style="color: #e68a00;">Terms of Use</a>.
+            </p>
+
+            <h3 style="font-size: 1.08rem; margin-bottom: 6px; border-bottom: 1px solid #e5e5e5; padding-bottom: 8px; color: #171717;">Order Summary</h3>
+            <p class="preview-badge">Estimated preview only. Official totals and stock are verified securely by the database.</p>
+
+            <div class="summary-row">
+                <span>Items (<span id="summary-qty">0</span>):</span>
+                <span id="summary-items-price">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping &amp; handling:</span>
+                <span id="summary-shipping">$0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Order total:</span>
+                <span id="summary-total">$0.00</span>
+            </div>
+        </aside>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

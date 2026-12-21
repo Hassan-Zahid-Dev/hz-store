@@ -4,9 +4,10 @@ const router = express.Router();
 const {
   registerUser,
   loginUser,
-  getMe
+  getMe,
+  getAllCustomers
 } = require('../controllers/authController');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
 
 // Public auth routes
 router.post('/register', registerUser);
@@ -14,6 +15,9 @@ router.post('/login', loginUser);
 
 // Protected auth route (for testing JWT verification)
 router.get('/me', protect, getMe);
+
+// Admin-only customer management route
+router.get('/users', protect, adminOnly, getAllCustomers);
 
 module.exports = router;
 

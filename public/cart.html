@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review items in your HZ Store shopping cart and proceed to secure Cash on Delivery checkout.">
+    <title>Shopping Cart — HZ Store</title>
+    <link rel="icon" type="image/svg+xml" href="/images/brand/hz-favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo border" onclick="window.location.href='/'" title="HZ Store Home">
+                <div class="logo"></div>
+            </div>
+
+            <div class="nav-address border">
+                <p class="add-first">Deliver to</p>
+                <div class="add-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p class="add-second">Pakistan</p>
+                </div>
+            </div>
+
+            <div class="nav-search">
+                <select class="search-select" aria-label="Category">
+                    <option>All</option>
+                </select>
+                <input placeholder="Search HZ Store products..." class="search-input" id="cart-search-input">
+                <div class="search-icon" id="cart-search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="nav-signin border">
+                <p><span>Hello, Sign in</span></p>
+                <p class="nav-second">Account &amp; Sign In</p>
+            </div>
+
+            <div class="nav-return border">
+                <p><span>Track &amp; Manage</span></p>
+                <p class="nav-second">My Orders</p>
+            </div>
+
+            <div class="nav-cart border">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart <span id="cart-count" class="cart-badge">0</span>
+            </div>
+        </div>
+
+        <nav class="panel">
+            <div class="panel-inner">
+                <div class="panel-all" onclick="window.location.href='/'">
+                    <i class="fa-solid fa-bars"></i>
+                    All Products
+                </div>
+                <div class="panel-ops">
+                    <p onclick="window.location.href='/'">Home</p>
+                    <p onclick="window.location.href='/?category=Electronics'">Electronics</p>
+                    <p onclick="window.location.href='/?category=Mobiles'">Mobiles</p>
+                    <p onclick="window.location.href='/?category=Laptops'">Laptops</p>
+                    <p onclick="window.location.href='/orders.html'">My Orders</p>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cart-container">
+        <!-- Left: Cart Items List -->
+        <section class="cart-main">
+            <div class="cart-header">
+                <h1>Shopping Cart</h1>
+                <a id="clear-cart-link" style="display: none;">Clear all items</a>
+            </div>
+
+            <div id="cart-items-container">
+                <div class="loading-box">
+                    <div class="loading-spinner"></div>
+                    <p>Loading your cart items...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Subtotal & Checkout Action -->
+        <aside class="cart-sidebar" id="cart-sidebar" style="display: none;">
+            <div class="subtotal-line">
+                Subtotal (<span id="sidebar-items-count">0</span> items):
+                <span class="subtotal-amount" id="sidebar-subtotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" onclick="handleCheckoutClick()">Proceed to Checkout</button>
+            <button class="clear-cart-btn" id="clear-all-btn">Clear Cart</button>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="foot-panel1" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            Back to Top
+        </div>
+        <div class="foot-panel3">
+            <div class="logo"></div>
+        </div>
+        <div class="foot-panel4">
+            <div class="pages">
+                <a>Terms of Use</a>
+                <a>Privacy Notice</a>
+                <a>Shipping Policy</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 HZ Store by Hassan Zahid. Independent Portfolio Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

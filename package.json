@@ -1,15 +1,17 @@
 {
-  "name": "amazon-clone-fullstack",
+  "name": "hz-store",
   "version": "1.0.0",
-  "description": "Beginner-friendly Full-Stack Amazon Clone using HTML, CSS, Vanilla JS, Node.js, Express, and MongoDB",
+  "description": "HZ Store — Full-Stack E-Commerce Web Application by Hassan Zahid using HTML, CSS, Vanilla JS, Node.js, Express, and MongoDB Atlas",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "seed": "node utils/seedProducts.js"
+    "seed": "node utils/seedProducts.js",
+    "make-admin": "node utils/makeAdmin.js"
   },
   "keywords": [
-    "amazon-clone",
+    "hz-store",
+    "ecommerce",
     "nodejs",
     "express",
     "mongodb",

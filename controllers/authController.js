@@ -139,9 +139,52 @@ const getMe = async (req, res) => {
   }
 };
 
+// @desc    Get all registered customers with order counts (Admin Only)
+// @route   GET /api/auth/users
+// @access  Protected, Admin Only
+const getAllCustomers = async (req, res) => {
+  try {
+    const Order = require('../models/Order');
+
+    // Fetch all users omitting sensitive security credentials
+    const users = await User.find({})
+      .select('-password')
+      .sort({ createdAt: -1 })
+      .lean();
+
+    // Query order counts per user concurrently
+    const customersWithOrders = await Promise.all(
+      users.map(async (u) => {
+        const orderCount = await Order.countDocuments({ userId: u._id });
+        return {
+          _id: u._id,
+          name: u.name,
+          email: u.email,
+          role: u.role,
+          createdAt: u.createdAt,
+          orderCount
+        };
+      })
+    );
+
+    res.status(200).json({
+      success: true,
+      count: customersWithOrders.length,
+      customers: customersWithOrders
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Server error while fetching customer accounts',
+      error: error.message
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
-  getMe
+  getMe,
+  getAllCustomers
 };
 

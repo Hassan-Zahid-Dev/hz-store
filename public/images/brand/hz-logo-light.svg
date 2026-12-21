@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="HZ Store">
+  <!-- Monogram Badge -->
+  <rect x="2" y="6" width="44" height="44" rx="10" fill="#FF9900"/>
+  <!-- Geometric HZ Monogram -->
+  <path d="M11 17V39M22 17V39M11 28H22" stroke="#171717" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M26 17H39L26 39H39" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Brand Wordmark -->
+  <text x="58" y="34" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="23" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">HZ</text>
+  <text x="96" y="34" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#FF9900" letter-spacing="2">STORE</text>
+  <!-- Subtle Tech Underline Accent -->
+  <rect x="58" y="40" width="28" height="3" rx="1.5" fill="#FF9900"/>
+</svg>

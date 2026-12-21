@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdfdfd"/>
+      <stop offset="100%" stop-color="#f0f2f2"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.04"/>
+    </filter>
+  </defs>
+  
+  <!-- Outer Box -->
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <rect x="25" y="25" width="450" height="450" rx="16" fill="#ffffff" stroke="#d5d9d9" stroke-width="2" filter="url(#shadow)"/>
+  
+  <!-- Subtle Grid lines / camera placeholder -->
+  <g transform="translate(150, 130)" stroke="#888c8c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Camera Body -->
+    <path d="M 30,50 L 55,20 L 145,20 L 170,50 L 190,50 C 196,50 200,54 200,60 L 200,160 C 200,166 196,170 190,170 L 10,170 C 4,170 0,166 0,160 L 0,60 C 0,54 4,50 10,50 Z" />
+    <!-- Lens -->
+    <circle cx="100" cy="110" r="38" stroke-width="6"/>
+    <!-- Inner Lens highlight -->
+    <circle cx="100" cy="110" r="18" fill="#e2e8f0" stroke="none"/>
+    <circle cx="112" cy="98" r="5" fill="#ffffff" stroke="none"/>
+    <!-- Flash dot -->
+    <circle cx="165" cy="75" r="7" fill="#888c8c" stroke="none"/>
+  </g>
+  
+  <!-- Text Content -->
+  <text x="250" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#333333" text-anchor="middle" letter-spacing="0.5">
+    Image Not Available
+  </text>
+  <text x="250" y="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#767676" text-anchor="middle">
+    HZ Store Product Catalog
+  </text>
+</svg>

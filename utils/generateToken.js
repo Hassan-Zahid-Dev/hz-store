@@ -2,9 +2,14 @@
 const jwt = require('jsonwebtoken');
 
 const generateToken = (id, role = 'user') => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('FATAL: JWT_SECRET environment variable is missing.');
+  }
+
   return jwt.sign(
     { id, role },
-    process.env.JWT_SECRET || 'amazon_clone_super_secret_jwt_key_2026_xyz',
+    secret,
     {
       expiresIn: process.env.JWT_EXPIRE || '30d'
     }
