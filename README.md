@@ -101,10 +101,16 @@ npm run make-admin -- user@example.com
 After promotion, sign out and sign back in to receive an updated JWT token, then navigate to `http://localhost:5000/admin.html` (or click **Admin Panel** in the navigation bar).
 
 ---
-
 ## Screenshots
 
-- *Homepage Showcase:* `[Placeholder: docs/screenshots/homepage.png]`
-- *Product Details Modal:* `[Placeholder: docs/screenshots/product-modal.png]`
-- *Shopping Cart & Checkout:* `[Placeholder: docs/screenshots/checkout.png]`
-- *HZ Store Admin Panel:* `[Placeholder: docs/screenshots/admin-panel.png]`
+### 1. Homepage Showcase
+![HZ Store Homepage](./docs/screenshots/homepage.png)
+
+### 2. Product Details Modal
+![Product Details Modal](./docs/screenshots/product-modal.png)
+
+### 3. Shopping Cart
+![HZ Store Shopping Cart](./docs/screenshots/checkout.png)
+
+### 4. Admin Dashboard
+![HZ Store Admin Dashboard](./docs/screenshots/admin-dashboard.png)
