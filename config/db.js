@@ -1,53 +1,120 @@
-// config/db.js - Mongoose connection with clear error diagnostics
+// config/db.js - Serverless-friendly MongoDB connection with caching and safe retries
 const mongoose = require('mongoose');
+
+// Reuse the connection cache across warm serverless invocations.
+let cached = global.mongooseCache;
+
+if (!cached) {
+  cached = {
+    conn: null,
+    promise: null,
+    listenersAttached: false
+  };
+  global.mongooseCache = cached;
+}
+
+const sanitizeErrorMessage = (message) => {
+  return String(message || 'Unknown database error').replace(
+    /(mongodb(?:\+srv)?:\/\/)([^:@\s]+):([^@\s]+)@/gi,
+    '$1***:***@'
+  );
+};
+
+const attachConnectionListeners = () => {
+  if (cached.listenersAttached) {
+    return;
+  }
+
+  cached.listenersAttached = true;
+
+  mongoose.connection.on('disconnected', () => {
+    cached.conn = null;
+    console.warn('⚠️ MongoDB connection disconnected.');
+  });
+
+  mongoose.connection.on('error', (err) => {
+    cached.conn = null;
+    console.error(`❌ MongoDB runtime error: ${sanitizeErrorMessage(err.message)}`);
+  });
+};
 
 const connectDB = async () => {
   const uri = process.env.MONGO_URI;
 
-  // 1. Check if MONGO_URI is set
-  if (!uri) {
-    console.warn('⚠️ Warning: MONGO_URI is not defined in your .env file.');
-    console.warn('   Please set MONGO_URI in .env to connect to your database.');
-    return;
+  if (!uri || !uri.trim()) {
+    throw new Error('MONGO_URI is not configured.');
   }
 
-  // 2. Check if user forgot to replace placeholders
   if (uri.includes('<username>') || uri.includes('<password>')) {
-    console.warn('\n⚠️ Warning: Your MONGO_URI still contains "<username>" or "<password>".');
-    console.warn('   Please replace them in .env with your actual MongoDB Atlas credentials.\n');
-    return;
+    throw new Error('MONGO_URI still contains placeholder credentials.');
   }
 
-  // 3. Listen to connection events
-  mongoose.connection.on('disconnected', () => {
-    console.warn('⚠️ MongoDB connection lost. Attempting to reconnect...');
-  });
+  attachConnectionListeners();
 
-  mongoose.connection.on('error', (err) => {
-    console.error(`❌ MongoDB runtime error: ${err.message}`);
-  });
+  // Reuse an already-established, healthy connection.
+  if (mongoose.connection.readyState === 1) {
+    cached.conn = mongoose.connection;
+    return cached.conn;
+  }
 
-  // 4. Connect with timeout and clear error messages
-  try {
-    const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000 // Timeout after 5 seconds instead of hanging
-    });
+  // Share an in-flight connection attempt across concurrent requests.
+  if (cached.promise) {
+    return cached.promise;
+  }
 
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
-    console.log(`📁 Database Name: ${conn.connection.name}`);
-  } catch (error) {
-    console.error(`\n❌ MongoDB Connection Failed: ${error.message}`);
+  // If Mongoose is already connecting outside this helper, attach to its promise.
+  if (mongoose.connection.readyState === 2) {
+    cached.promise = mongoose.connection
+      .asPromise()
+      .then(() => {
+        cached.conn = mongoose.connection;
+        cached.promise = null;
+        return cached.conn;
+      })
+      .catch((error) => {
+        cached.conn = null;
+        cached.promise = null;
+        const safeMsg = sanitizeErrorMessage(error.message);
+        console.error('❌ MongoDB Connection Failed:', safeMsg);
+        throw new Error(safeMsg);
+      });
 
-    if (error.message.includes('bad auth') || error.message.includes('Authentication failed')) {
-      console.error('👉 Cause: Invalid username or password in MONGO_URI.');
-    } else if (error.message.includes('querySrv') || error.message.includes('ENOTFOUND')) {
-      console.error('👉 Cause: Cluster hostname not found. Check your Atlas connection string.');
-    } else if (error.message.includes('timed out') || error.message.includes('buffering timed out')) {
-      console.error('👉 Cause: Connection timed out. Ensure your IP address is whitelisted in Atlas (Network Access -> 0.0.0.0/0).');
+    return cached.promise;
+  }
+
+  // Clean up disconnecting state and establish a new connection under one shared promise.
+  cached.promise = (async () => {
+    try {
+      if (mongoose.connection.readyState === 3) {
+        await mongoose.disconnect().catch(() => {});
+      }
+
+      const mongooseInstance = await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 8000,
+        connectTimeoutMS: 8000,
+        socketTimeoutMS: 45000,
+        maxPoolSize: 10,
+        minPoolSize: 0
+      });
+
+      cached.conn = mongooseInstance.connection;
+      cached.promise = null;
+
+      console.log(`✅ MongoDB Connected: ${mongooseInstance.connection.host}`);
+      console.log(`📁 Database Name: ${mongooseInstance.connection.name}`);
+
+      return cached.conn;
+    } catch (error) {
+      cached.conn = null;
+      cached.promise = null;
+
+      const safeMsg = sanitizeErrorMessage(error.message);
+      console.error('❌ MongoDB Connection Failed:', safeMsg);
+      throw new Error(safeMsg);
     }
+  })();
 
-    console.log('💡 Tip: Once you update your .env file, restart the server to reconnect.\n');
-  }
+  return cached.promise;
 };
 
 module.exports = connectDB;
