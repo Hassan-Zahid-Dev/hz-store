@@ -2,21 +2,44 @@
 const API_BASE = ''; // Same origin (relative paths)
 
 // Token & User helpers (stores ONLY token and public user info, NEVER passwords)
+const TOKEN_KEY = 'hz_token';
+const USER_KEY = 'hz_user';
+const LEGACY_TOKEN_KEY = 'amazon_token';
+const LEGACY_USER_KEY = 'amazon_user';
+
 function getToken() {
-  return localStorage.getItem('amazon_token');
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) return token;
+
+  // Safe one-time migration for existing sessions stored under the legacy key
+  const legacyToken = localStorage.getItem(LEGACY_TOKEN_KEY);
+  if (legacyToken) {
+    localStorage.setItem(TOKEN_KEY, legacyToken);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+  }
+  return legacyToken;
 }
 
 function setToken(token) {
+  localStorage.removeItem(LEGACY_TOKEN_KEY);
   if (token) {
-    localStorage.setItem('amazon_token', token);
+    localStorage.setItem(TOKEN_KEY, token);
   } else {
-    localStorage.removeItem('amazon_token');
+    localStorage.removeItem(TOKEN_KEY);
   }
 }
 
 function getUser() {
   try {
-    const raw = localStorage.getItem('amazon_user');
+    let raw = localStorage.getItem(USER_KEY);
+    if (!raw) {
+      // Safe one-time migration for existing user profile stored under the legacy key
+      raw = localStorage.getItem(LEGACY_USER_KEY);
+      if (raw) {
+        localStorage.setItem(USER_KEY, raw);
+        localStorage.removeItem(LEGACY_USER_KEY);
+      }
+    }
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -24,10 +47,11 @@ function getUser() {
 }
 
 function setUser(user) {
+  localStorage.removeItem(LEGACY_USER_KEY);
   if (user) {
-    localStorage.setItem('amazon_user', JSON.stringify(user));
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
   } else {
-    localStorage.removeItem('amazon_user');
+    localStorage.removeItem(USER_KEY);
   }
 }
 
@@ -36,8 +60,10 @@ function isLoggedIn() {
 }
 
 function logout() {
-  localStorage.removeItem('amazon_token');
-  localStorage.removeItem('amazon_user');
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+  localStorage.removeItem(LEGACY_TOKEN_KEY);
+  localStorage.removeItem(LEGACY_USER_KEY);
   window.location.href = '/login.html';
 }
 
