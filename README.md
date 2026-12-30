@@ -1,8 +1,10 @@
 # HZ Store — Full-Stack E-Commerce Web Application
 
-**HZ Store** is a complete, independently branded full-stack e-commerce web application built by **Hassan Zahid** using HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, MongoDB Atlas, Mongoose, JWT authentication, and bcryptjs.
+**Live Demo:** https://hz-store-chi.vercel.app
 
-> **Disclaimer:** This is an independent educational portfolio project created by Hassan Zahid and is not affiliated with, endorsed by, or connected to Amazon.
+**HZ Store** is an independent educational portfolio demonstration built by **Hassan Zahid** using HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, MongoDB Atlas, Mongoose, JWT authentication, and bcryptjs.
+
+> **Disclaimer:** HZ Store is an **independent educational portfolio project**, not a commercial retail business. It is not affiliated with, endorsed by, or connected to Amazon or any other brand. All product listings, pricing, and **Cash on Delivery** checkouts are **simulated** — no real payment processing, order fulfillment, or physical delivery takes place. Please use fictional/test data only when trying the demo.
 
 ---
 
@@ -13,7 +15,7 @@
 - **Search & Category Filtering:** Real-time keyword search and category pill / dropdown filtering backed by `/api/products`.
 - **Authentication & Role-Based Security:** User registration (`role: 'user'` enforced server-side), login with `bcryptjs` password hashing, stateless JWT Bearer tokens, `protect` & `adminOnly` middlewares, and strict startup validation requiring `JWT_SECRET`.
 - **Per-User Persistent Shopping Cart:** User-isolated MongoDB carts with stock availability checks, live navbar badge synchronization, quantity controls, and server-side subtotals.
-- **Checkout & Order Integrity:** Shipping address validation, simulated Cash on Delivery checkout, atomic MongoDB transactions for order creation, stock reduction, cart clearing, and order cancellation stock restoration, plus dedicated Order Confirmation (`order-success.html`) and Order History (`orders.html`) views.
+- **Simulated Checkout & Order Integrity:** Shipping address validation, simulated **Cash on Delivery** checkout (no real payments, fulfillment, or physical deliveries), atomic MongoDB transactions for order creation, stock reduction, cart clearing, and order cancellation stock restoration, plus dedicated Order Confirmation (`order-success.html`) and Order History (`orders.html`) views.
 - **HZ STORE — ADMIN PANEL:** Role-protected dashboard (`/admin.html`) featuring real-time metrics (Revenue, Orders, Products, Registered Users), order search/status filtering and state-machine updates, product CRUD (including custom categories, image URLs, low-stock `< 5` and out-of-stock indicators, and automatic cart cleanup on product delete), and customer accounts directory.
 
 ---
@@ -33,7 +35,8 @@
 - `index.html` & `js/main.js` — Homepage, hero showcase, category pills, featured & catalog product grids, product detail modal
 - `login.html`, `register.html` & `js/auth.js` — Customer sign-in and registration
 - `cart.html` & `js/cart.js` — Shopping cart management
-- `checkout.html` & `js/checkout.js` — Shipping details & Cash on Delivery order placement
+- `checkout.html` & `js/checkout.js` — Shipping details & simulated Cash on Delivery demo checkout
+- `privacy.html` & `terms.html` — Portfolio demonstration Privacy Notice and Terms of Use disclosures
 - `order-success.html` & `js/order-success.js` — Order confirmation receipt
 - `orders.html` & `js/orders.js` — Customer order history & cancellation
 - `admin.html` & `js/admin.js` — HZ Store Admin Panel
@@ -55,19 +58,25 @@
 
 ## Database & Environment Setup
 
-The application connects to **MongoDB Atlas** using the `MONGO_URI` environment variable (database name configured via connection string, e.g. `amazon_clone`). Never commit `.env` or share database credentials.
+The application connects to **MongoDB Atlas** using the `MONGO_URI` environment variable and targets the `amazon_clone` database. Never commit `.env` or share database credentials.
 
-1. Copy `.env.example` to `.env`:
+1. **Create a MongoDB Atlas cluster** (free M0 tier works) in [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. **Create a database user** under **Database Access** with `readWrite` permissions on the `amazon_clone` database (avoid using an overly broad admin user for app runtime).
+3. **Configure Network Access** under **Network Access** by adding your current IP address (for local development) or `0.0.0.0/0` (required for serverless platforms like Vercel).
+4. **Copy your connection string** from **Connect -> Drivers** (`mongodb+srv://...`) and include `/amazon_clone` before the query parameters.
+5. **Create your local `.env` file** from `.env.example`:
    ```bash
    cp .env.example .env
    ```
-2. Edit `.env` with your local configuration:
+6. **Edit `.env`** with your local configuration:
    ```env
    PORT=5000
    MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>.mongodb.net/amazon_clone?retryWrites=true&w=majority
    JWT_SECRET=your_secure_jwt_secret
    JWT_EXPIRE=30d
    ```
+   - `JWT_SECRET` is required at startup; the server will exit if it is missing or empty.
+   - `config/db.js` caches the MongoDB connection and in-flight promise across warm serverless invocations, while `server.js` guards database-dependent `/api/*` routes so they only execute when connected.
 
 ---
 
@@ -101,6 +110,7 @@ npm run make-admin -- user@example.com
 After promotion, sign out and sign back in to receive an updated JWT token, then navigate to `http://localhost:5000/admin.html` (or click **Admin Panel** in the navigation bar).
 
 ---
+
 ## Screenshots
 
 ### 1. Homepage Showcase
@@ -109,8 +119,8 @@ After promotion, sign out and sign back in to receive an updated JWT token, then
 ### 2. Product Details Modal
 ![Product Details Modal](./docs/screenshots/product-modal.png)
 
-### 3. Shopping Cart
-![HZ Store Shopping Cart](./docs/screenshots/checkout.png)
+### 3. Demo Checkout
+![HZ Store Checkout](./docs/screenshots/checkout.png)
 
 ### 4. Admin Dashboard
 ![HZ Store Admin Dashboard](./docs/screenshots/admin-dashboard.png)
